@@ -1,0 +1,55 @@
+  /* ========== CONTEÚDO / CARDS ========== */
+  main{max-width: 80%;margin:22px auto 40px;padding:0 16px;}
+  .secao-descricao{
+    text-align:center;margin-bottom:20px;font-size:.9rem;color:var(--texto-suave);
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(10,1fr);
+    padding-top: 10px;
+    gap:14px;
+  }
+  @media(min-width:560px){ .grid{grid-template-columns:repeat(4,1fr);} }
+  .card{
+    background:var(--fundo-card);
+    border:1px solid var(--borda);
+    border-radius:var(--raio);
+    overflow:hidden;
+    box-shadow:var(--sombra);
+    animation:aparecer .4s ease both;
+    display:flex;flex-direction:column;
+    transition:background .3s;
+  }
+  @keyframes aparecer{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .card .foto{
+    aspect-ratio:4/3;
+    display:flex;align-items:center;justify-content:center;
+    font-size:2.6rem;
+    background:var(--foto-fundo);
+  }
+  .card .corpo{padding:12px;display:flex;flex-direction:column;flex:1;}
+  .card h3{font-size:.92rem;margin-bottom:4px;}
+  .card p{font-size:.78rem;color:var(--texto-suave);flex:1;}
+  .card .tags{font-size:.68rem;color:var(--texto-suave);margin-top:6px;opacity:.8;}
+  .card .pedir{
+    margin-top:10px;
+    text-align:center;
+    text-decoration:none;
+    font-size:.8rem;font-weight:700;
+    padding:9px 6px;border-radius:9px;
+    transition:.2s;
+  }
+  .card.cv .pedir{background:var(--ciano);color:#fff;}
+  .card.gr .pedir{background:var(--magenta);color:#fff;}
+  .card.sa .pedir{background:var(--verde);color:#fff;}
+  .card .pedir:active{transform:scale(.96);}
+  .vazio{
+    grid-column:1/-1;text-align:center;color:var(--texto-suave);
+    padding:40px 0;font-size:.9rem;
+  }
+/* imagem do serviço dentro do card */
+.card .foto img{width:100%;height:100%;object-fit:cover;display:block;}
+.card .foto .sem-foto{font-size:2.6rem;}

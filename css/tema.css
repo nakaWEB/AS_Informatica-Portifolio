@@ -1,0 +1,15 @@
+/* ========== BOTÃO DE TEMA ========== */
+.btn-tema{
+  position:absolute;
+  top:14px;right:14px;z-index:10;
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--borda);
+  background:var(--fundo-card);
+  color:var(--texto);
+  font-size:1.2rem;cursor:pointer;
+  transition:.25s;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--sombra);
+}
+.btn-tema:hover{transform:scale(1.08);}
+.btn-tema:active{transform:scale(.9);}

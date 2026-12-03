@@ -3,48 +3,29 @@
    ================================================================ */
 const WHATSAPP = "5528999232788"; // DDI+DDD+número, só dígitos
 
-// LOGOS: uma para cada tema (fundo escuro do site / fundo claro do site)
 const LOGOS = {
-  escuro: "./IMGs/CUSTOM/logo whith.png",   // logo branca p/ fundo escuro
-  claro:  "./IMGs/CUSTOM/logo black.png"     // logo escura p/ fundo claro
+  escuro: "./IMGs/CUSTOM/logo whith.png",
+  claro:  "./IMGs/CUSTOM/logo black.png"
 };
 
-// FILTROS RÁPIDOS: cada categoria tem seus PRÓPRIOS chips
 const FILTROS_RAPIDOS = {
-  cv: [
-"adesivo",
-"carro",
-"porta",
-"fachada",
-"acm",
-"placa",
-"letra acm",
-"acm rasgado",
-"iluminado",
-"personalizado",
-"led",
-"letra adesiva",
-"marcenaria",
-"mdf",
-"totem",
-"perfurado",
-"letra pvc",
-"faixa de porta",
-"janela",
-"letreiro",
-"letreiro monumental",
-"lona",
-"lona com ilhós",
-"papel de parede",
-"toldo",
-"toldo cortina",
-"reforma"],
+  cv: ["adesivo","carro","porta","fachada","acm","placa","letra acm","acm rasgado","iluminado","personalizado","led","letra adesiva","marcenaria","mdf","totem","perfurado","letra pvc","faixa de porta","janela","letreiro","letreiro monumental","lona","lona com ilhós","papel de parede","toldo","toldo cortina","reforma"],
   gr: ["caneca", "cartão", "panfleto", "impressão", "convite", "carimbo"],
   sa: ["câmera", "alarme", "portão", "fechadura", "interfone", "cancela"]
 };
 
+function toggleFiltros(){
+
+  const chips = document.getElementById("chips");
+  const botao = document.querySelector(".filtro-toggle");
+
+  chips.classList.toggle("aberto");
+  botao.classList.toggle("ativo");
+
+}
+
 const servicos = {
-  cv: { // COMUNICAÇÃO VISUAL
+  cv: {
     descricao: "",
     itens: [
       { nome:"", desc:"", img:"IMGs/serviços/COMUNICAÇÃO VISUAL/adesivo carro uti.jpg",                tags:["adesivo","carro"] },
@@ -78,7 +59,7 @@ const servicos = {
     ]
   },
 
-  gr: { // GRÁFICA RÁPIDA
+  gr: {
     descricao: "",
     itens: [
       { nome:"Cartões de Visita",  desc:"Diversos papéis e acabamentos, em minutos.",       img:"", tags:["cartão","impressão"] },
@@ -90,7 +71,7 @@ const servicos = {
       { nome:"Carimbos",           desc:"Carimbos prontos em poucos minutos.",              img:"", tags:["carimbo"] },
     ]
   },
-  sa: { // SEGURANÇA E AUTOMAÇÃO
+  sa: {
     descricao: "",
     itens: [
       { nome:"Câmeras de Segurança",    desc:"Instalação e manutenção de câmeras (CFTV).",        img:"", tags:["câmera","cftv","monitoramento"] },
@@ -109,12 +90,9 @@ const chipsEl    = document.getElementById('chips');
 const buscaEl    = document.getElementById('busca');
 const descricaoEl= document.getElementById('descricao');
 const botoes     = document.querySelectorAll('.tab-btn');
-const btnTema    = document.getElementById('btnTema');
-const logoImg    = document.getElementById('logoImg');
 
 let abaAtiva = 'cv';
 
-// estado do filtro guardado SEPARADAMENTE para cada categoria
 const estado = {
   cv: { termo: '', chip: null },
   gr: { termo: '', chip: null },
@@ -122,7 +100,6 @@ const estado = {
 };
 
 /* ========== MODO CLARO / ESCURO ========== */
-
 function alternarTema() {
   const atual = document.documentElement.getAttribute('data-tema') === 'claro' ? 'claro' : 'escuro';
   const proximo = atual === 'claro' ? 'escuro' : 'claro';
@@ -138,15 +115,14 @@ function aplicarTema(tema) {
   if (tema === 'claro') {
     raiz.setAttribute('data-tema', 'claro');
     if (logo) logo.src = LOGOS.claro;
-    if (btn)  btn.textContent = '☾';                     // clique p/ ir pro escuro
+    if (btn)  btn.textContent = '☾';
   } else {
-    raiz.removeAttribute('data-tema');                    // escuro = padrão do :root
+    raiz.removeAttribute('data-tema');
     if (logo) logo.src = LOGOS.escuro;
-    if (btn)  btn.textContent = '☀';                     // clique p/ ir pro claro
+    if (btn)  btn.textContent = '☀';
   }
 }
 
-/* aplica o tema salvo ao carregar a página */
 document.addEventListener('DOMContentLoaded', function () {
   aplicarTema(localStorage.getItem('tema') || 'escuro');
 });
@@ -156,7 +132,6 @@ function normalizar(s){
   return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 }
 
-// monta os chips da categoria ativa (cada aba tem os seus)
 function montarChips(){
   chipsEl.innerHTML = FILTROS_RAPIDOS[abaAtiva].map(f =>
     `<button class="chip${estado[abaAtiva].chip === f ? ' on' : ''}" data-f="${f}" onclick="toggleChip('${f}')">${f}</button>`
@@ -165,7 +140,7 @@ function montarChips(){
 
 function toggleChip(f){
   const e = estado[abaAtiva];
-  e.chip = (e.chip === f) ? null : f; // clica de novo para desligar
+  e.chip = (e.chip === f) ? null : f;
   montarChips();
   render();
 }
@@ -176,7 +151,6 @@ function trocarAba(aba){
     b.classList.remove('active-cv','active-gr','active-sa');
     if(b.dataset.aba === aba) b.classList.add(aba === 'cv' ? 'active-cv' : (aba === 'gr' ? 'active-gr' : 'active-sa'));
   });
-  // restaura o que o cliente tinha digitado/selecionado NESTA aba
   buscaEl.value = estado[aba].termo;
   montarChips();
   render();
@@ -191,7 +165,6 @@ function render(){
 
   descricaoEl.textContent = dados.descricao;
 
-  // filtra por: texto digitado E/OU chip selecionado
   const lista = dados.itens.filter(s => {
     const texto = normalizar(s.nome + ' ' + s.desc + ' ' + s.tags.join(' '));
     const bateTermo  = !termo  || texto.includes(termo);
@@ -219,5 +192,4 @@ function render(){
   }).join('');
 }
 
-// inicia na primeira aba
 trocarAba('cv');

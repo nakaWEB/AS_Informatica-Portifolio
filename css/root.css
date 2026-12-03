@@ -11,9 +11,7 @@
   --texto:#ffffff;
   --texto-suave:#a8a8a8;
   --borda:rgba(255,255,255,.08);
-  --header-fundo:linear-gradient(135deg,#000 0%,#222 100%);
   --foto-fundo:linear-gradient(135deg,#1a2b2e,#2e1a24);
-  --invercao-img: invert(0);
 }
 
 /* ========== MODO CLARO ========== */
@@ -22,17 +20,11 @@
   --magenta:#e91e63;
   --amarelo:#ffc107;
   --verde:#2e7d32;
-  --sombra:0 4px 18px rgba(0,0,0,.08);
-  --raio:14px;
 
   --fundo:#f5f5f7;
   --fundo-card:#ffffff;
   --texto:#2b2b2b;
   --texto-suave:#777;
   --borda:rgba(0,0,0,.12);
-  --header-fundo:linear-gradient(135deg,#1a1a1a 0%,#2d2d2d 100%);
   --foto-fundo:linear-gradient(135deg,#e3f7fb,#fdeef3);
-
-  /* foto de fundo sem inversão (se quiser inverter, volte para invert(1) ) */
-  --invercao-img: invert(0);
 }

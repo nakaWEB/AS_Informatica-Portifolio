@@ -1,7 +1,7 @@
 /* ========== BOTÃO DE TEMA ========== */
 .btn-tema{
-  position:absolute;
-  top:14px;right:14px;z-index:10;
+  position:fixed;              /* fixed em vez de absolute: segue a rolagem */
+  top:14px;right:14px;z-index:100;
   width:44px;height:44px;border-radius:50%;
   border:1px solid var(--borda);
   background:var(--fundo-card);

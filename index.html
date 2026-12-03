@@ -6,37 +6,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfólio de Serviços | Gráfica</title>
 
-  <link rel="stylesheet" href="css\abas.css">
-  <link rel="stylesheet" href="css\body.css">
-  <link rel="stylesheet" href="css\cabeçalho.css">
-  <link rel="stylesheet" href="css\cardes.css">
-  <link rel="stylesheet" href="css\footer.css">
-  <link rel="stylesheet" href="css\root.css">
-  <link rel="stylesheet" href="css\tema.css">
+  <link rel="stylesheet" href="css/root.css">
+  <link rel="stylesheet" href="css/body.css">
+  <link rel="stylesheet" href="css/cabeçalho.css">
+  <link rel="stylesheet" href="css/abas.css">
+  <link rel="stylesheet" href="css/cardes.css">
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/footer.css">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-
 </head>
 
 <body>
-    <button class="btn-tema" id="btnTema" onclick="alternarTema()" title="Alternar tema">☾ </button>
-    <div class="caixa-imagem">
-    <img src="./IMGs/plano de fundo folha.png" alt="">
-</div>
-  <header>
+  <button class="btn-tema" id="btnTema" onclick="alternarTema()" title="Alternar tema">☾</button>
 
+  <div class="caixa-imagem">
+    <img src="./IMGs/plano de fundo folha.png" alt="">
+  </div>
+
+  <header>
     <div class="logo">
       <img id="logoImg" src="./IMGs/CUSTOM/logo whith.png" alt="Logo da gráfica">
     </div>
-    <div>
-    <h1>AS Informática</h1>
-    <p>Ideias que viram realidade!</p>  
+    <div class="header-texto">
+      <h1>AS Informática</h1>
+      <p>Ideias que viram realidade!</p>
     </div>
-</header>
+  </header>
 
-  <nav class="tabs">
+  <nav class="tabs" id="tabsNav">
     <button class="tab-btn active-cv" data-aba="cv" onclick="trocarAba('cv')">
       <span class="icone"></span>Comunicação Visual
     </button>
@@ -48,47 +46,38 @@
     </button>
   </nav>
 
-  <div class="filtro">
-    <input type="text" id="busca" placeholder="Buscar serviço..." oninput="render()">
-    <div class="chips" id="chips"></div>
-  </div>
+<div class="filtro">
+  <input type="text" id="busca" placeholder="Buscar serviço..." oninput="render()">
 
-  
+  <button class="filtro-toggle" onclick="toggleFiltros()" type="button">
+    <span>Filtrar por categoria</span>
+    <i class="fa-solid fa-chevron-down" id="filtroIcon"></i>
+  </button>
+
+  <div class="chips" id="chips"></div>
+</div>
+
   <main>
     <div class="secao-descricao" id="descricao"></div>
     <div class="grid" id="grade"></div>
   </main>
 
-  <script src="js\1-js.js"></script>
+  <script src="js/1-js.js"></script>
 
-  <!--RODA PE-->
   <footer class="footer" id="footer">
-    <nav class="main-footer">
-
-        <ul class="footer-links">
-          <div class="corcer">
-            <a href="https://wa.me/5528999232788?text=Olá!%20Gostaria%20de%20um%20orçamento.">
-              <p><i class="fab fa-whatsapp"></i> (28) 99923 - 2788 _</p>
-            </a>
-
-
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=asinformatica2015@gmail.com">
-              <p><i class="fa-solid fa-envelope"></i> asinformatica2015@gmail.com _</p>
-            </a>
-
-
-            <a href="https://www.google.com/maps/place/As+Inform%C3%A1tica/@-20.462648,-41.4161125,17z/data=!4m6!3m5!1s0xbbd2ee4f035f2b:0x9e2e25064c777d03!8m2!3d-20.4624771!4d-41.4142135!16s%2Fg%2F11fmpfjhr2?entry=ttu&g_ep=EgoyMDI2MDcwNy4wIKXMDSoASAFQAw%3D%3D">
-              <p><i class="fa-solid fa-location-dot"></i> R. Américo Mignone - Centro, Muniz Freire - ES, 29380-000</p>
-            </a>
-          </div>
-
-
-        </ul>
-      </div>
-    </nav>
-
+    <div class="corcer">
+      <a href="https://wa.me/5528999232788?text=Olá!%20Gostaria%20de%20um%20orçamento.">
+        <p><i class="fab fa-whatsapp"></i> (28) 99923-2788</p>
+      </a>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=asinformatica2015@gmail.com">
+        <p><i class="fa-solid fa-envelope"></i> asinformatica2015@gmail.com</p>
+      </a>
+      <a href="https://www.google.com/maps/place/As+Inform%C3%A1tica/@-20.462648,-41.4161125,17z/data=!4m6!3m5!1s0xbbd2ee4f035f2b:0x9e2e25064c777d03!8m2!3d-20.4624771!4d-41.4142135!16s%2Fg%2F11fmpfjhr2">
+        <p><i class="fa-solid fa-location-dot"></i> R. Américo Mignone - Centro, Muniz Freire - ES</p>
+      </a>
+    </div>
     <div class="altoria">
-      <p>&copy; 2026 AS Informatica. Todos os direitos reservados.</p>
+      <p>&copy; 2026 AS Informática. Todos os direitos reservados.</p>
     </div>
   </footer>
 

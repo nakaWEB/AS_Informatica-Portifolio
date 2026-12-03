@@ -1,56 +1,56 @@
-  /* ========== CABEÇALHO ========== */
-  header{
-    width: 30%;
-    color:var(--texto);
-    padding:50px 0px 60px;
-    margin-left: 0%;
-    position:relative;
-    overflow:hidden;
-    display: flex;
-    margin-top: -155px;
-  }
-  header::after{
-    content:'';
-    position:absolute;
-    left:0;right:0;bottom:0;
-    height:8px;
-
-  }
-  .logo{
-    width:60px;height:60px;              /* tamanho fixo: a imagem nunca distorce */
-    margin:0 10px 12px;
-    border-radius:50%;                    /* sempre redonda */
-    overflow:hidden;                      /* corta o que passar do círculo */
-    border:3px solid white;
-    box-shadow:0 6px 20px rgba(0,184,212,.35);
-    background: var(--fundo);
-    
-  }
-  .logo img{
-    width:100%;
-    height:100%;
-    object-fit:cover;                     /* preenche o círculo cortando as bordas, SEM distorcer */
-    object-position:center;
-  }
-  header h1{font-size:1.5rem;letter-spacing:.5px; color: white;}
-  header p{margin-top:6px;font-size:.92rem; color:white;}
-  .tagline{
-    display:inline-block;margin-top:14px;
-    background:rgba(255,255,255,.1);
-    border:1px solid rgba(255,255,255,.25);
-    padding:6px 16px;border-radius:30px;font-size:.8rem;
-  }
-
-  .caixa-imagem {
-    width: 100%;
-    height: 155px;
-    overflow: hidden;
+/* ========== IMAGEM DE FUNDO (BANNER) ========== */
+.caixa-imagem{
+  width:100%;
+  height:160px;               /* menor no celular (ver media query) */
+  overflow:hidden;
+}
+.caixa-imagem img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
 }
 
-.caixa-imagem img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    filter: invert(0);
+/* ========== CABEÇALHO ========== */
+header{
+  max-width:1200px;
+  margin:0 auto;
+  padding:18px 16px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:var(--texto);
+}
+.logo{
+  width:60px;
+  height:60px;
+  flex-shrink:0;              /* nunca esmaga a logo */
+  border-radius:50%;
+  overflow:hidden;
+  border:3px solid var(--ciano);
+  box-shadow:0 6px 20px rgba(0,184,212,.35);
+  background:var(--fundo-card);
+}
+.logo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;           /* redonda e sem distorcer */
+  object-position:center;
+}
+.header-texto h1{
+  font-size:1.5rem;
+  letter-spacing:.5px;
+}
+.header-texto p{
+  margin-top:4px;
+  font-size:.92rem;
+  color:var(--texto-suave);
+}
+
+/* ========== CELULAR ========== */
+@media (max-width:560px){
+  .caixa-imagem{height:100px;}
+  .logo{width:48px;height:48px;border-width:2px;}
+  .header-texto h1{font-size:1.2rem;}
+  .header-texto p{font-size:.8rem;}
 }

@@ -1,56 +1,39 @@
-.footer {
-    position: relative;
+.footer{
+  background:var(--fundo-card);
+  border-top:1px solid var(--borda);
+  padding:28px 16px 20px;
+  margin-top:20px;
+}
+.corcer{
+  max-width:1200px;
+  margin:0 auto;
+  display:flex;
+  flex-wrap:wrap;              /* quebra no celular */
+  justify-content:center;
+  gap:10px 28px;
+  text-align:center;
+}
+.corcer a{text-decoration:none;}
+.corcer a p{
+  color:var(--texto);
+  font-size:.85rem;
+  display:flex;align-items:center;gap:8px;
+  letter-spacing:.5px;
+}
+.corcer a p i{font-size:18px;color:var(--ciano);}
+.corcer a:hover p{color:var(--ciano);}
 
-    background: var(--fundo-rodape);
-    width: 100%;
-    height: 20;
+.altoria{
+  text-align:center;
+  margin-top:20px;
+}
+.altoria p{
+  color:var(--texto-suave);
+  font-size:.78rem;
 }
 
- .footer-links {
-  margin-left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-}
-
-.corcer {
-  position: absolute;
-  top:50%;
-  left:50%;  
-  display: flex;
-  gap: 10px;
-  transform: translate(-50%, -50%);
-  width: 79%;
-  height: auto;
-}
-
- .footer-links a p i {
-    font-size: 20px;
-}
-
-.footer-links .corcer a p {
-    text-decoration: none;
-    color: var(--texto);
-    margin: 8px 0px;
-    letter-spacing: 1px;
-    font-size: 12px;
-    font-family: Arial, Helvetica, sans-serif;
-}
-.footer-links a {
-    text-decoration: none;
-}
-.footer .altoria {
-  margin-top: 30px;
-    position: absolute;
-    top: 93%;
-    left: 0%;
-    width: 100%;
-    height: 7%;
-    text-align: center;
-}
-.footer .altoria p {
-    margin-top: -1%;
-    color: var(--texto);
-    background: var(--fundo-rodape);
-    font-size: 13px;
-    font-family: Arial, Helvetica, sans-serif;
+/* CELULAR: contatos um embaixo do outro */
+@media (max-width:560px){
+  .corcer{flex-direction:column;gap:12px;}
+  .corcer a p{justify-content:center;font-size:.8rem;}
 }

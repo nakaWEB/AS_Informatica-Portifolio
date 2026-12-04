@@ -1,82 +1,154 @@
-/* ========== CONTEÚDO / CARDS ========== */
-main{
-  max-width:1200px;
-  margin:0 auto;
-  padding:16px 16px 40px;
-}
-.secao-descricao{
-  text-align:center;
-  margin-bottom:16px;
-  font-size:.9rem;
-  color:var(--texto-suave);
-  min-height:1.2em;            /* evita pulo de layout quando vazio */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
 }
 
-/* CELULAR: 2 colunas (era 10! → esmagava tudo) */
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
+.secao-descricao {
+  text-align: center;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  min-height: 1.2em;
 }
 
-/* TABLET: 3 colunas */
-@media (min-width:560px){
-  .grid{grid-template-columns:repeat(3,1fr);}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
 }
 
-/* PC: 4 colunas */
-@media (min-width:900px){
-  .grid{grid-template-columns:repeat(4,1fr);gap:14px;}
+.card {
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  animation: aparecer 0.4s ease both;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.3s, transform 0.25s, box-shadow 0.25s;
 }
 
-.card{
-  background:var(--fundo-card);
-  border:1px solid var(--borda);
-  border-radius:var(--raio);
-  overflow:hidden;
-  box-shadow:var(--sombra);
-  animation:aparecer .4s ease both;
-  display:flex;flex-direction:column;
-  transition:background .3s;
-}
-@keyframes aparecer{
-  from{opacity:0;transform:translateY(14px);}
-  to{opacity:1;transform:translateY(0);}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
 }
 
-.card .foto{
-  aspect-ratio:4/3;
-  display:flex;align-items:center;justify-content:center;
-  font-size:2.6rem;
-  background:var(--foto-fundo);
-  overflow:hidden;
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-.card .foto img{width:100%;height:100%;object-fit:cover;display:block;}
-.card .foto .sem-foto{font-size:2.6rem;}
 
-.card .corpo{padding:12px;display:flex;flex-direction:column;flex:1;}
-.card h3{font-size:.92rem;margin-bottom:4px;}
-.card p{font-size:.78rem;color:var(--texto-suave);flex:1;}
-.card .tags{font-size:.68rem;color:var(--texto-suave);margin-top:6px;opacity:.8;}
-
-.card .pedir{
-  margin-top:10px;
-  text-align:center;
-  text-decoration:none;
-  font-size:.8rem;font-weight:700;
-  padding:10px 6px;border-radius:9px;
-  transition:.2s;
+.card .foto {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--texto-suave);
+  background: var(--foto-fundo);
+  overflow: hidden;
 }
-.card.cv .pedir{background:var(--ciano);color:#fff;}
-.card.gr .pedir{background:var(--magenta);color:#fff;}
-.card.sa .pedir{background:var(--verde);color:#fff;}
-.card .pedir:hover{opacity:.85;}
-.card .pedir:active{transform:scale(.96);}
 
-.vazio{
-  grid-column:1/-1;
-  text-align:center;
-  color:var(--texto-suave);
-  padding:40px 0;
-  font-size:.9rem;
+.card .foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card .sem-foto {
+  padding: 12px;
+}
+
+.card .corpo {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card h3 {
+  font-size: 0.92rem;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.card p {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--texto-suave);
+  flex: 1;
+}
+
+.card .tags {
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+  margin-top: 6px;
+  opacity: 0.8;
+}
+
+.card .pedir {
+  margin-top: 10px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 10px 6px;
+  border-radius: 9px;
+  transition: 0.2s;
+}
+
+.card.cv .pedir {
+  background: var(--ciano);
+  color: #fff;
+}
+
+.card.gr .pedir {
+  background: var(--magenta);
+  color: #fff;
+}
+
+.card.sa .pedir {
+  background: var(--verde);
+  color: #fff;
+}
+
+.card .pedir:hover {
+  opacity: 0.85;
+}
+
+.card .pedir:active {
+  transform: scale(0.96);
+}
+
+.vazio {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--texto-suave);
+  padding: 40px 0;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
 }

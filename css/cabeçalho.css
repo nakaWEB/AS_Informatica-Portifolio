@@ -1,56 +1,78 @@
-/* ========== IMAGEM DE FUNDO (BANNER) ========== */
-.caixa-imagem{
-  width:100%;
-  height:160px;               /* menor no celular (ver media query) */
-  overflow:hidden;
-}
-.caixa-imagem img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
+.caixa-imagem {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  background: var(--fundo-card);
 }
 
-/* ========== CABEÇALHO ========== */
-header{
-  max-width:1200px;
-  margin:0 auto;
-  padding:18px 16px;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  color:var(--texto);
-}
-.logo{
-  width:60px;
-  height:60px;
-  flex-shrink:0;              /* nunca esmaga a logo */
-  border-radius:50%;
-  overflow:hidden;
-  border:3px solid var(--ciano);
-  box-shadow:0 6px 20px rgba(0,184,212,.35);
-  background:var(--fundo-card);
-}
-.logo img{
-  width:100%;
-  height:100%;
-  object-fit:cover;           /* redonda e sem distorcer */
-  object-position:center;
-}
-.header-texto h1{
-  font-size:1.5rem;
-  letter-spacing:.5px;
-}
-.header-texto p{
-  margin-top:4px;
-  font-size:.92rem;
-  color:var(--texto-suave);
+.caixa-imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-/* ========== CELULAR ========== */
-@media (max-width:560px){
-  .caixa-imagem{height:100px;}
-  .logo{width:48px;height:48px;border-width:2px;}
-  .header-texto h1{font-size:1.2rem;}
-  .header-texto p{font-size:.8rem;}
+header {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--texto);
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--ciano);
+  box-shadow: 0 6px 20px rgba(0, 184, 212, 0.35);
+  background: var(--fundo-card);
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.header-texto h1 {
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+}
+
+.header-texto p {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 560px) {
+  .caixa-imagem {
+    height: 100px;
+  }
+
+  header {
+    padding-top: 16px;
+    padding-bottom: 16px;
+    padding-right: 70px;
+  }
+
+  .logo {
+    width: 48px;
+    height: 48px;
+    border-width: 2px;
+  }
+
+  .header-texto h1 {
+    font-size: 1.2rem;
+  }
+
+  .header-texto p {
+    font-size: 0.8rem;
+  }
 }

@@ -1,39 +1,61 @@
-.footer{
-  background:var(--fundo-card);
-  border-top:1px solid var(--borda);
-  padding:28px 16px 20px;
-  margin-top:20px;
-}
-.corcer{
-  max-width:1200px;
-  margin:0 auto;
-  display:flex;
-  flex-wrap:wrap;              /* quebra no celular */
-  justify-content:center;
-  gap:10px 28px;
-  text-align:center;
-}
-.corcer a{text-decoration:none;}
-.corcer a p{
-  color:var(--texto);
-  font-size:.85rem;
-  display:flex;align-items:center;gap:8px;
-  letter-spacing:.5px;
-}
-.corcer a p i{font-size:18px;color:var(--ciano);}
-.corcer a:hover p{color:var(--ciano);}
-
-.altoria{
-  text-align:center;
-  margin-top:20px;
-}
-.altoria p{
-  color:var(--texto-suave);
-  font-size:.78rem;
+.footer {
+  background: var(--fundo-card);
+  border-top: 1px solid var(--borda);
+  padding: 28px 16px 20px;
+  margin-top: 20px;
 }
 
-/* CELULAR: contatos um embaixo do outro */
-@media (max-width:560px){
-  .corcer{flex-direction:column;gap:12px;}
-  .corcer a p{justify-content:center;font-size:.8rem;}
+.corcer {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 28px;
+  text-align: center;
+}
+
+.corcer a {
+  text-decoration: none;
+}
+
+.corcer a p {
+  color: var(--texto);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.3px;
+}
+
+.corcer a p i {
+  font-style: normal;
+  font-size: 18px;
+  color: var(--ciano);
+}
+
+.corcer a:hover p {
+  color: var(--ciano);
+}
+
+.altoria {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.altoria p {
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 560px) {
+  .corcer {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .corcer a p {
+    justify-content: center;
+    font-size: 0.8rem;
+  }
 }

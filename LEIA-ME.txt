@@ -1,0 +1,4 @@
+Extraia a pasta inteira e abra index.html no navegador. Mantenha as pastas ao lado dele.
+Edite os dados dos trabalhos e a história em js/projetos.js, mantendo as aspas e vírgulas. Preencha medidas com unidades, por exemplo 120 × 80 cm. Campos vazios ficam ocultos.
+O mapa de fotos está em js/imagens.js. A aplicação compilada está em js/site.js e os estilos responsivos em css/site.css.
+Para publicar, envie o conteúdo da pasta para a raiz da hospedagem. HTTPS depende da configuração do domínio na hospedagem.
